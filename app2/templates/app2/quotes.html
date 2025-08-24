@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quotes</title>
+</head>
+<body>
+    <h1>Quotes</h1>
+    <ul>
+        {% for quote in quotes %}
+            <li>{{ quote|truncatewords:5 }}</li> <!-- يعرض أول 5 كلمات فقط -->
+        {% empty %}
+            <li>No quotes found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

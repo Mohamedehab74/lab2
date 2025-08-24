@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guess the Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0f7fa;
+        }
+        h1 {
+            color: #00796b;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #d32f2f;
+        }
+        #attempts {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #00796b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Guess the Number (1-100)</h1>
+    <div>
+        <input type="number" id="guess" min="1" max="100" placeholder="Your guess">
+        <button onclick="checkGuess()">Guess</button>
+    </div>
+    <button onclick="resetGame()">Reset Game</button>
+    <div id="message"></div>
+    <div id="attempts">Attempts: 0</div>
+
+    <script>
+        var randomNumber = Math.floor(Math.random() * 100) + 1;
+        var attempts = 0;
+
+        function resetGame() {
+            randomNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            document.getElementById('attempts').textContent = "Attempts: 0";
+            document.getElementById('message').textContent = "";
+            document.getElementById('guess').value = '';
+            document.getElementById('guess').focus();
+        }
+
+        function checkGuess() {
+            var guessInput = document.getElementById('guess');
+            var message = document.getElementById('message');
+            var attemptsDisplay = document.getElementById('attempts');
+
+            var guess = parseInt(guessInput.value);
+            attempts++;
+
+            if (!guess || guess < 1 || guess > 100) {
+                message.textContent = "Please enter a valid number between 1 and 100.";
+                attempts--;
+            } else if (guess < randomNumber) {
+                message.textContent = "Too low! Try again.";
+            } else if (guess > randomNumber) {
+                message.textContent = "Too high! Try again.";
+            } else {
+                message.textContent = "🎉 Correct! The number was " + randomNumber + ". You got it in " + attempts + " attempts.";
+            }
+
+            attemptsDisplay.textContent = "Attempts: " + attempts;
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        // Press Enter to guess
+        document.getElementById('guess').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkGuess();
+            }
+        });
+    </script>
+</body>
+</html>
